@@ -2,16 +2,20 @@
 
 An open-source, GitHub-style code hosting, repository browser, and collaboration app.
 
-## Features
+## Website & Download
 
-- **Code & File Browser**: Navigate directories, preview source files, and read `README.md`.
-- **Issues**: Create, filter, and close issues with labels.
-- **Pull Requests**: Review open and merged pull requests.
-- **Zero-Dependency UI**: Runs directly in any browser or on GitHub Pages.
+- **Open-Source Website**: `docs/index.html` (ready for GitHub Pages)
+- **Live App**: `index.html`
+- **Download**: [Download ZIP](https://github.com/areturns13-code/palmy-hub/archive/refs/heads/main.zip)
 
-## Getting Started
+## Supported Programming Languages
 
-Open `index.html` in your browser or enable GitHub Pages on the `main` branch.
+- TypeScript (`.ts`)
+- JavaScript (`.js`)
+- Python (`.py`)
+- Rust (`.rs`)
+- Go (`.go`)
+- HTML / CSS (`.html`, `.css`)
 
 ## License
 
