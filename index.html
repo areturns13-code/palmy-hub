@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palmy Hub — Open Source Code Collaboration</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #238636;
+      --green-hover: #2ea043;
+      --purple: #a371f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 24px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 14px;
+      border-bottom: 2px solid transparent;
+    }
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: #f78166;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .file-row, .issue-row {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .file-row:last-child, .issue-row:last-child { border-bottom: none; }
+    .file-row:hover, .issue-row:hover { background: rgba(255,255,255,0.03); }
+    .btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--green-hover); }
+    .btn-secondary {
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 14px;
+    }
+    .hidden { display: none; }
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>palmyflask / <strong>palmy-hub</strong></span>
+      <span class="badge">Public</span>
+    </div>
+    <div>
+      <button class="btn-secondary" id="starBtn">★ Star <span id="starCount">1</span></button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="code">Code</button>
+    <button class="tab" data-tab="issues">Issues (<span id="issueCount">2</span>)</button>
+    <button class="tab" data-tab="prs">Pull Requests (1)</button>
+  </nav>
+
+  <main>
+    <section id="tab-code">
+      <div class="card">
+        <div class="card-header">
+          <span>Branch: <strong>main</strong></span>
+          <span>Latest commit: Initial Palmy Hub app</span>
+        </div>
+        <div class="file-row"><span>📄 index.html</span><span style="color:var(--muted)">UI & app</span></div>
+        <div class="file-row"><span>📄 README.md</span><span style="color:var(--muted)">Documentation</span></div>
+        <div class="file-row"><span>📄 LICENSE</span><span style="color:var(--muted)">MIT License</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span>README.md</span></div>
+        <pre># Palmy Hub
+
+An open-source, GitHub-style code hosting, repository browser, and collaboration app.</pre>
+      </div>
+    </section>
+
+    <section id="tab-issues" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <span>Open Issues</span>
+          <div style="display:flex; gap:8px;">
+            <input id="newIssueTitle" placeholder="New issue title..." />
+            <button class="btn" id="addIssueBtn">New issue</button>
+          </div>
+        </div>
+        <div id="issueList"></div>
+      </div>
+    </section>
+
+    <section id="tab-prs" class="hidden">
+      <div class="card">
+        <div class="card-header"><span>Open Pull Requests</span></div>
+        <div class="issue-row">
+          <span><strong style="color:var(--purple)">#1</strong> Add initial repository browser &amp; issue tracker</span>
+          <span class="badge">Ready to merge</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const sections = {
+      code: document.getElementById('tab-code'),
+      issues: document.getElementById('tab-issues'),
+      prs: document.getElementById('tab-prs'),
+    };
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        Object.values(sections).forEach(s => s.classList.add('hidden'));
+        sections[tab.dataset.tab].classList.remove('hidden');
+      });
+    });
+
+    let stars = 1;
+    let starred = false;
+    document.getElementById('starBtn').addEventListener('click', () => {
+      starred = !starred;
+      stars += starred ? 1 : -1;
+      document.getElementById('starCount').textContent = stars;
+    });
+
+    const issues = [
+      { id: 1, title: 'Add syntax highlighting for code preview', open: true },
+      { id: 2, title: 'Support repository search and filtering', open: true },
+    ];
+    const issueList = document.getElementById('issueList');
+    const issueCount = document.getElementById('issueCount');
+
+    function renderIssues() {
+      issueList.innerHTML = '';
+      issues.forEach(issue => {
+        const row = document.createElement('div');
+        row.className = 'issue-row';
+        row.innerHTML = `<span>#${issue.id} ${issue.title}</span><span class="badge">${issue.open ? 'Open' : 'Closed'}</span>`;
+        issueList.appendChild(row);
+      });
+      issueCount.textContent = issues.filter(i => i.open).length;
+    }
+
+    document.getElementById('addIssueBtn').addEventListener('click', () => {
+      const input = document.getElementById('newIssueTitle');
+      const title = input.value.trim();
+      if (!title) return;
+      issues.unshift({ id: issues.length + 1, title, open: true });
+      input.value = '';
+      renderIssues();
+    });
+
+    renderIssues();
+  </script>
+</body>
+</html>
